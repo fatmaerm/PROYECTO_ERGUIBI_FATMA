@@ -1,4 +1,7 @@
 Manifest-Version: 1.0
+Java-Version: 25
 Build-Jdk-Spec: 26
+Implementation-Title: PROYECTO_ERGUIBI_FATMA
+Implementation-Version: 0.0.1-SNAPSHOT
 Created-By: Maven Integration for Eclipse
 
