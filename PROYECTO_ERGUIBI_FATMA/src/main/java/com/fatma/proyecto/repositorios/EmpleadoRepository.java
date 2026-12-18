@@ -3,12 +3,13 @@ package com.fatma.proyecto.repositorios;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.fatma.proyecto.modelo.User;
+import com.fatma.proyecto.modelo.Empleado;
+
 
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface EmpleadoRepository extends JpaRepository<Empleado, Long> {
 
-	User findByEmail(String email);
+	Empleado findByUsername(String username);
 
 }

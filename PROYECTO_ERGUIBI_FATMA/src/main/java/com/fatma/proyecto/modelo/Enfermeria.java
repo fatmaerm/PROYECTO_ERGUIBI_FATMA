@@ -5,7 +5,7 @@ public class Enfermeria extends Empleado{
 	
 	
 	// atributos 
-	private Categoria categoria;
+	private char categoria ;
 
 	
 	// constructor 
@@ -13,23 +13,14 @@ public class Enfermeria extends Empleado{
 		super();
 	}
 
-	public Enfermeria(Categoria categoria) {
-		super();
-		this.categoria = categoria;
-	}
+	
 
-
+	
+	
 	// getters y setters
 	
 	
-	public Categoria getCategoria() {
-		return categoria;
-	}
-
-	public void setCategoria(Categoria categoria) {
-		this.categoria = categoria;
-	}
-
+	
 	
 
 	

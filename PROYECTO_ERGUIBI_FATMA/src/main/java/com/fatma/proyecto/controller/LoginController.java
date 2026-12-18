@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 
 import com.fatma.proyecto.config.StageManager;
-import com.fatma.proyecto.services.UserService;
+import com.fatma.proyecto.services.EmpleadoService;
 import com.fatma.proyecto.view.FxmlView;
 
 import javafx.event.ActionEvent;
@@ -38,7 +38,7 @@ public class LoginController implements Initializable{
     private Label lblLogin;
     
     @Autowired
-    private UserService userService;
+    private EmpleadoService userService;
     
     @Lazy
     @Autowired

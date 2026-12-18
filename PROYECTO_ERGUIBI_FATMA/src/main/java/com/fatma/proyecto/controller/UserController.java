@@ -14,8 +14,9 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 
 import com.fatma.proyecto.config.StageManager;
-import com.fatma.proyecto.modelo.User;
-import com.fatma.proyecto.services.UserService;
+import com.fatma.proyecto.modelo.Empleado;
+import com.fatma.proyecto.modelo.Perfil;
+import com.fatma.proyecto.services.EmpleadoService;
 import com.fatma.proyecto.view.FxmlView;
 
 import javafx.application.Platform;
@@ -90,31 +91,31 @@ public class UserController implements Initializable {
 	private Button saveUser;
 
 	@FXML
-	private TableView<User> userTable;
+	private TableView<Empleado> userTable;
 
 	@FXML
-	private TableColumn<User, Long> colUserId;
+	private TableColumn<Empleado, Long> colUserId;
 
 	@FXML
-	private TableColumn<User, String> colFirstName;
+	private TableColumn<Empleado, String> colFirstName;
 
 	@FXML
-	private TableColumn<User, String> colLastName;
+	private TableColumn<Empleado, String> colLastName;
 
 	@FXML
-	private TableColumn<User, LocalDate> colDOB;
+	private TableColumn<Empleado, LocalDate> colDOB;
 
 	@FXML
-	private TableColumn<User, String> colGender;
+	private TableColumn<Empleado, String> colGender;
 
 	@FXML
-	private TableColumn<User, String> colRole;
+	private TableColumn<Empleado, String> colRole;
 
 	@FXML
-	private TableColumn<User, String> colEmail;
+	private TableColumn<Empleado, String> colEmail;
 
 	@FXML
-	private TableColumn<User, Boolean> colEdit;
+	private TableColumn<Empleado, Boolean> colEdit;
 
 	@FXML
 	private MenuItem deleteUsers;
@@ -124,9 +125,9 @@ public class UserController implements Initializable {
 	private StageManager stageManager;
 
 	@Autowired
-	private UserService userService;
+	private EmpleadoService userService;
 
-	private ObservableList<User> userList = FXCollections.observableArrayList();
+	private ObservableList<Empleado> userList = FXCollections.observableArrayList();
 	private ObservableList<String> roles = FXCollections.observableArrayList("Admin", "User");
 
 	@FXML
@@ -158,28 +159,25 @@ public class UserController implements Initializable {
 				if (validate("Email", getEmail(), "[a-zA-Z0-9][a-zA-Z0-9._]*@[a-zA-Z0-9]+([.][a-zA-Z]+)+")
 						&& emptyValidation("Password", getPassword().isEmpty())) {
 
-					User user = new User();
-					user.setFirstName(getFirstName());
-					user.setLastName(getLastName());
-					user.setDob(getDob());
-					user.setGender(getGender());
-					user.setRole(getRole());
+					Empleado user = new Empleado();
+					user.setNombre(getFirstName());
+					user.setApellidos(getLastName());
+					user.setRol(Perfil.valueOf(getRole()));
 					user.setEmail(getEmail());
+					user.setUsername(getEmail());
 					user.setPassword(getPassword());
 
-					User newUser = userService.save(user);
+					Empleado newUser = userService.save(user);
 
 					saveAlert(newUser);
 				}
 
 			} else {
-				User user = userService.find(Long.parseLong(userId.getText()));
-				user.setFirstName(getFirstName());
-				user.setLastName(getLastName());
-				user.setDob(getDob());
-				user.setGender(getGender());
-				user.setRole(getRole());
-				User updatedUser = userService.update(user);
+				Empleado user = userService.find(Long.parseLong(userId.getText()));
+				user.setNombre(getFirstName());
+				user.setApellidos(getLastName());
+				user.setRol(Perfil.valueOf(getRole()));
+				Empleado updatedUser = userService.update(user);
 				updateAlert(updatedUser);
 			}
 
@@ -191,7 +189,7 @@ public class UserController implements Initializable {
 
 	@FXML
 	private void deleteUsers(ActionEvent event) {
-		List<User> users = userTable.getSelectionModel().getSelectedItems();
+		List<Empleado> users = userTable.getSelectionModel().getSelectedItems();
 
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Confirmation Dialog");
@@ -217,22 +215,22 @@ public class UserController implements Initializable {
 		password.clear();
 	}
 
-	private void saveAlert(User user) {
+	private void saveAlert(Empleado user) {
 
 		Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("User saved successfully.");
 		alert.setHeaderText(null);
-		alert.setContentText("The user " + user.getFirstName() + " " + user.getLastName() + " has been created and \n"
-				+ getGenderTitle(user.getGender()) + " id is " + user.getId() + ".");
+		alert.setContentText("The user " + user.getNombre() + " " + user.getApellidos() + " has been created and \n"
+				+ " id is " + user.getId() + ".");
 		alert.showAndWait();
 	}
 
-	private void updateAlert(User user) {
+	private void updateAlert(Empleado user) {
 
 		Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("User updated successfully.");
 		alert.setHeaderText(null);
-		alert.setContentText("The user " + user.getFirstName() + " " + user.getLastName() + " has been updated.");
+		alert.setContentText("The user " + user.getNombre() + " " + user.getApellidos() + " has been updated.");
 		alert.showAndWait();
 	}
 
@@ -300,19 +298,16 @@ public class UserController implements Initializable {
 		 */
 
 		colUserId.setCellValueFactory(new PropertyValueFactory<>("id"));
-		colFirstName.setCellValueFactory(new PropertyValueFactory<>("firstName"));
-		colLastName.setCellValueFactory(new PropertyValueFactory<>("lastName"));
-		colDOB.setCellValueFactory(new PropertyValueFactory<>("dob"));
-		colGender.setCellValueFactory(new PropertyValueFactory<>("gender"));
-		colRole.setCellValueFactory(new PropertyValueFactory<>("role"));
+		colFirstName.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+		colLastName.setCellValueFactory(new PropertyValueFactory<>("apellidos"));
+		colRole.setCellValueFactory(new PropertyValueFactory<>("rol"));
 		colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
 		colEdit.setCellFactory(cellFactory);
 	}
-
-	Callback<TableColumn<User, Boolean>, TableCell<User, Boolean>> cellFactory = new Callback<TableColumn<User, Boolean>, TableCell<User, Boolean>>() {
+	Callback<TableColumn<Empleado, Boolean>, TableCell<Empleado, Boolean>> cellFactory = new Callback<TableColumn<Empleado, Boolean>, TableCell<Empleado, Boolean>>() {
 		@Override
-		public TableCell<User, Boolean> call(final TableColumn<User, Boolean> param) {
-			final TableCell<User, Boolean> cell = new TableCell<User, Boolean>() {
+		public TableCell<Empleado, Boolean> call(final TableColumn<Empleado, Boolean> param) {
+			final TableCell<Empleado, Boolean> cell = new TableCell<Empleado, Boolean>() {
 				Image imgEdit = new Image(getClass().getResourceAsStream("/images/edit.png"));
 				final Button btnEdit = new Button();
 
@@ -324,7 +319,7 @@ public class UserController implements Initializable {
 						setText(null);
 					} else {
 						btnEdit.setOnAction(e -> {
-							User user = getTableView().getItems().get(getIndex());
+							Empleado user = getTableView().getItems().get(getIndex());
 							updateUser(user);
 						});
 
@@ -342,16 +337,12 @@ public class UserController implements Initializable {
 					}
 				}
 
-				private void updateUser(User user) {
+				private void updateUser(Empleado user) {
 					userId.setText(Long.toString(user.getId()));
-					firstName.setText(user.getFirstName());
-					lastName.setText(user.getLastName());
-					dob.setValue(user.getDob());
-					if (user.getGender().equals("Male"))
-						rbMale.setSelected(true);
-					else
-						rbFemale.setSelected(true);
-					cbRole.getSelectionModel().select(user.getRole());
+					firstName.setText(user.getNombre());
+					lastName.setText(user.getApellidos());
+					
+					
 				}
 			};
 			return cell;
