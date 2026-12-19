@@ -3,6 +3,11 @@ package com.fatma.proyecto.modelo;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("INTERVENCION")
 public class Intervencion extends Cita {
 
 	// atributos

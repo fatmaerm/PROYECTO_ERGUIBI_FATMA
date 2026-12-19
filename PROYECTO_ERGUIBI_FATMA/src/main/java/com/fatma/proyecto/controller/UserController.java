@@ -14,8 +14,11 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 
 import com.fatma.proyecto.config.StageManager;
+import com.fatma.proyecto.modelo.Cirujano;
 import com.fatma.proyecto.modelo.Empleado;
+import com.fatma.proyecto.modelo.Enfermeria;
 import com.fatma.proyecto.modelo.Perfil;
+import com.fatma.proyecto.modelo.Secretariado;
 import com.fatma.proyecto.services.EmpleadoService;
 import com.fatma.proyecto.view.FxmlView;
 
@@ -62,19 +65,9 @@ public class UserController implements Initializable {
 
 	@FXML
 	private TextField lastName;
-
+	
 	@FXML
-	private DatePicker dob;
-
-	@FXML
-	private RadioButton rbMale;
-
-	@FXML
-	private ToggleGroup gender;
-
-	@FXML
-	private RadioButton rbFemale;
-
+	private TextField nifnie;
 	@FXML
 	private ComboBox<String> cbRole;
 
@@ -101,13 +94,6 @@ public class UserController implements Initializable {
 
 	@FXML
 	private TableColumn<Empleado, String> colLastName;
-
-	@FXML
-	private TableColumn<Empleado, LocalDate> colDOB;
-
-	@FXML
-	private TableColumn<Empleado, String> colGender;
-
 	@FXML
 	private TableColumn<Empleado, String> colRole;
 
@@ -126,9 +112,10 @@ public class UserController implements Initializable {
 
 	@Autowired
 	private EmpleadoService userService;
-
+	
 	private ObservableList<Empleado> userList = FXCollections.observableArrayList();
-	private ObservableList<String> roles = FXCollections.observableArrayList("Admin", "User");
+	private ObservableList<String> roles = FXCollections.observableArrayList("SECRETARIADO", "ENFERMERIA", "CIRUJANO");
+
 
 	@FXML
 	private void exit(ActionEvent event) {
@@ -152,21 +139,28 @@ public class UserController implements Initializable {
 	private void saveUser(ActionEvent event) {
 
 		if (validate("First Name", getFirstName(), "[a-zA-Z]+") && validate("Last Name", getLastName(), "[a-zA-Z]+")
-				&& emptyValidation("DOB", dob.getEditor().getText().isEmpty())
-				&& emptyValidation("Role", getRole() == null)) {
+				&& emptyValidation("Role", getRole() == null) 
+				&& emptyValidation("NIF/NIE", getNifnie().isEmpty())) {
 
 			if (userId.getText() == null || userId.getText() == "") {
 				if (validate("Email", getEmail(), "[a-zA-Z0-9][a-zA-Z0-9._]*@[a-zA-Z0-9]+([.][a-zA-Z]+)+")
 						&& emptyValidation("Password", getPassword().isEmpty())) {
 
 					Empleado user = new Empleado();
+					if ("ENFERMERIA".equals(getRole())) {
+						user = new Enfermeria();
+					} else if ("CIRUJANO".equals(getRole())) {
+						user = new Cirujano();
+					} else {
+						user = new Secretariado();
+					}
+					
 					user.setNombre(getFirstName());
 					user.setApellidos(getLastName());
-					user.setRol(Perfil.valueOf(getRole()));
 					user.setEmail(getEmail());
 					user.setUsername(getEmail());
 					user.setPassword(getPassword());
-
+					user.setNifnie(getNifnie());
 					Empleado newUser = userService.save(user);
 
 					saveAlert(newUser);
@@ -176,7 +170,7 @@ public class UserController implements Initializable {
 				Empleado user = userService.find(Long.parseLong(userId.getText()));
 				user.setNombre(getFirstName());
 				user.setApellidos(getLastName());
-				user.setRol(Perfil.valueOf(getRole()));
+				
 				Empleado updatedUser = userService.update(user);
 				updateAlert(updatedUser);
 			}
@@ -207,12 +201,10 @@ public class UserController implements Initializable {
 		userId.setText(null);
 		firstName.clear();
 		lastName.clear();
-		dob.getEditor().clear();
-		rbMale.setSelected(true);
-		rbFemale.setSelected(false);
 		cbRole.getSelectionModel().clearSelection();
 		email.clear();
 		password.clear();
+		nifnie.clear();
 	}
 
 	private void saveAlert(Empleado user) {
@@ -234,9 +226,6 @@ public class UserController implements Initializable {
 		alert.showAndWait();
 	}
 
-	private String getGenderTitle(String gender) {
-		return (gender.equals("Male")) ? "his" : "her";
-	}
 
 	public String getFirstName() {
 		return firstName.getText();
@@ -245,15 +234,10 @@ public class UserController implements Initializable {
 	public String getLastName() {
 		return lastName.getText();
 	}
-
-	public LocalDate getDob() {
-		return dob.getValue();
+	
+	public String getNifnie() {
+	    return nifnie.getText();
 	}
-
-	public String getGender() {
-		return rbMale.isSelected() ? "Male" : "Female";
-	}
-
 	public String getRole() {
 		return cbRole.getSelectionModel().getSelectedItem();
 	}
@@ -308,7 +292,7 @@ public class UserController implements Initializable {
 		@Override
 		public TableCell<Empleado, Boolean> call(final TableColumn<Empleado, Boolean> param) {
 			final TableCell<Empleado, Boolean> cell = new TableCell<Empleado, Boolean>() {
-				Image imgEdit = new Image(getClass().getResourceAsStream("/images/edit.png"));
+				Image imgEdit = new Image(getClass().getResourceAsStream("/imagenes/edit.png"));
 				final Button btnEdit = new Button();
 
 				@Override
@@ -341,7 +325,7 @@ public class UserController implements Initializable {
 					userId.setText(Long.toString(user.getId()));
 					firstName.setText(user.getNombre());
 					lastName.setText(user.getApellidos());
-					
+					nifnie.setText(user.getNifnie());
 					
 				}
 			};

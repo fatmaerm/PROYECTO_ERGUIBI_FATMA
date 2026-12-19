@@ -1,16 +1,21 @@
 package com.fatma.proyecto.modelo;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "empleado")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "rol", discriminatorType = DiscriminatorType.STRING)
 public class Empleado {
 	
 	 // atributos
@@ -18,17 +23,23 @@ public class Empleado {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false, nullable = false)
     protected Long id; 
+	@Column(nullable = false, length = 100)
     protected String nombre; 
+	@Column(nullable = false, length = 150)
     protected String apellidos; 
+	@Column(length = 15)
     protected String telefono; 
-    protected String email; 
+	@Column(length = 100)
+    protected String email;
+	@Column(nullable = false, unique = true, length = 20)
     protected String nifnie; 
+	@Column(length = 255)
     protected String direccion;
+	@Column(nullable = false, unique = true, length = 50)
     protected String username;
+	@Column(nullable = false, length = 100)
     protected String password;
-    @Enumerated(EnumType.STRING)
-    protected Perfil rol;
-    
+	
      //constructor 
     
     public Empleado () {}
@@ -100,11 +111,12 @@ public class Empleado {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	public Perfil getRol() {
-		return rol;
-	}
-	public void setRol(Perfil rol) {
-		this.rol = rol;
+  
+	
+	//
+	@Transient
+	public String getRol() {
+	    return "";
 	}
 	
 	

@@ -2,6 +2,11 @@ package com.fatma.proyecto.modelo;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("REVISION")
 public class Revision extends Cita {
 
 	// atributos

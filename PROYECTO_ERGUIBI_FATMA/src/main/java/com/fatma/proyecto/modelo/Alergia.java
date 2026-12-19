@@ -15,26 +15,16 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-@Entity
-@Table(name = "alergia")
+
 public class Alergia implements Serializable{
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
-	// atributos
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id", updatable = false, nullable = false)
+	//atributos
 	private Long id;
 	private String nombre;
 
-	@ManyToOne
 	private Medicamento medicamento;
 
-	// lado inverso de la N:M con Historial
-	@ManyToMany(cascade = CascadeType.ALL, mappedBy = "alergias")
 	private Set<Historial> historiales = new HashSet<>();
 
 	// constructor

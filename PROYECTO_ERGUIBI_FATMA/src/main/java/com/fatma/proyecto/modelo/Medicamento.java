@@ -9,16 +9,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-@Entity
-@Table(name = "medicamento")
 public class Medicamento implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	// atributos
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id", updatable = false, nullable = false)
 	private Long id;
 	private String nombre;
 	private String principioactivo;

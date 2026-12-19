@@ -1,9 +1,14 @@
 package com.fatma.proyecto.modelo;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("SECRETARIADO")
 public class Secretariado extends Empleado {
 	
 	// atributos
-	private int numAnios; 
+	private int numanios; 
 
     // constructor
 	public Secretariado() {}
@@ -20,10 +25,10 @@ public class Secretariado extends Empleado {
 
     
 	public int getNumAnios() {
-		return numAnios;
+		return numanios;
 	}
 	public void setNumAnios(int numAnios) {
-		this.numAnios = numAnios;
+		this.numanios = numAnios;
 	}
 
 	
@@ -32,10 +37,14 @@ public class Secretariado extends Empleado {
  
 	@Override
 	public String toString() {
-		return "Secretariado [numAnios=" + numAnios + "]";
+		return "Secretariado [numAnios=" + numanios + "]";
 	}
-
-
+	
+    //
+	@Override
+	public String getRol() {
+	    return "SECRETARIADO";
+	}
 
 	
 

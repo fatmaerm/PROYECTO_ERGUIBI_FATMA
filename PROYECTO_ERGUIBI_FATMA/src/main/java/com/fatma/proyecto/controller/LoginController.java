@@ -48,7 +48,14 @@ public class LoginController implements Initializable{
     private void login(ActionEvent event) throws IOException{
     	if(userService.authenticate(getUsername(), getPassword())){
     		    		
-    		stageManager.switchScene(FxmlView.USER);
+    		  String rol = userService.getEmpleadoLogueado().getRol();
+
+    	        if ("SECRETARIADO".equals(rol)) {
+    	            stageManager.switchScene(FxmlView.USER);
+    	        } else if ("ENFERMERIA".equals(rol)) {
+    	            stageManager.switchScene(FxmlView.USER);
+    	        } else if ("CIRUJANO".equals(rol)) {
+    	            stageManager.switchScene(FxmlView.USER);}
     		
     	}else{
     		lblLogin.setText("Login Failed.");

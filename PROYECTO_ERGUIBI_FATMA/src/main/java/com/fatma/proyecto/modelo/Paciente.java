@@ -3,21 +3,15 @@ package com.fatma.proyecto.modelo;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.TreeSet;
-
-import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.TreeSet;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
@@ -38,11 +32,11 @@ public class Paciente {
 	private String nifnie;
 
 	// Relación
-	@OneToOne(cascade = CascadeType.ALL)
-	private Historial historial;
+	@Embedded
+    private Historial historial;
 
 	@OneToMany(mappedBy = "paciente", cascade = CascadeType.ALL)
-	private Set<Tratamiento> tratamientos = new TreeSet<>(); 
+	private Set<Tratamiento> tratamientos = new HashSet<>(); 
 	@Transient
 	private Set<Alergia> alergias = new HashSet<>();
 

@@ -5,28 +5,23 @@ import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
 
-@Entity
-@Table(name = "historial")
+@Embeddable
 public class Historial {
+	
 	// atributos
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id", updatable = false, nullable = false)
+	@Column(name = "num_historia", unique = true, length = 50)
 	private Long nhistorial;
+	@Column(name = "descripcion_historial", columnDefinition = "TEXT")
 	private String descripcion;
 
-	// Relación
-	@ManyToMany(cascade = CascadeType.ALL)
-	@JoinTable(name = "historial_alergia", joinColumns = @JoinColumn(name = "historial_id"),inverseJoinColumns = @JoinColumn(name = "alergia_id"))
 	private Set<Alergia> alergias = new HashSet<>();
 
 	// constructor
