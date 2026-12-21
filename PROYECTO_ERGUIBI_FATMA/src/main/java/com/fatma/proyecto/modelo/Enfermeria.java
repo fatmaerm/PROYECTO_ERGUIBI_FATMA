@@ -10,7 +10,7 @@ public class Enfermeria extends Empleado{
 
 	// atributos 
 	@Column( length = 1)
-	private char categoria ;
+	private Character categoria ;
 
 	
 	// constructor 
@@ -23,19 +23,20 @@ public class Enfermeria extends Empleado{
 			String direccion) {
 		super(id, nombre, apellidos, telefono, email, nifnie, direccion);
 		
+		
 	}
 
 	// getters y setters
-
-	public char getCategoria() {
+	
+	public Character getCategoria() {
 		return categoria;
 	}
 
 
-	public void setCategoria(char categoria) {
+	public void setCategoria(Character categoria) {
 		this.categoria = categoria;
 	}
-
+	
 	
 	
 	//
@@ -43,6 +44,8 @@ public class Enfermeria extends Empleado{
 	public String getRol() {
 	    return "ENFERMERIA";
 	}
+
+
 	
 	
 	

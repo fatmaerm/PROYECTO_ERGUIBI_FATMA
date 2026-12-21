@@ -43,22 +43,31 @@ public class LoginController implements Initializable{
     @Lazy
     @Autowired
     private StageManager stageManager;
+    
         
 	@FXML
     private void login(ActionEvent event) throws IOException{
+	 
+	 // Admin (credenciales admin/admin)
+	 if ("admin".equals(getUsername()) && "admin".equals(getPassword())) {
+	        stageManager.switchScene(FxmlView.ADMIN);
+	        return;
+	  }
+	 
+	//Empleados	
     	if(userService.authenticate(getUsername(), getPassword())){
     		    		
     		  String rol = userService.getEmpleadoLogueado().getRol();
 
     	        if ("SECRETARIADO".equals(rol)) {
-    	            stageManager.switchScene(FxmlView.USER);
+    	            stageManager.switchScene(FxmlView.SECRETARIADO);
     	        } else if ("ENFERMERIA".equals(rol)) {
-    	            stageManager.switchScene(FxmlView.USER);
+    	            stageManager.switchScene(FxmlView.ENFERMERIA);
     	        } else if ("CIRUJANO".equals(rol)) {
-    	            stageManager.switchScene(FxmlView.USER);}
+    	            stageManager.switchScene(FxmlView.CIRUJANO);}
     		
     	}else{
-    		lblLogin.setText("Login Failed.");
+    		lblLogin.setText("Usuario o contraseña incorrectos.");
     	}
     }
 	

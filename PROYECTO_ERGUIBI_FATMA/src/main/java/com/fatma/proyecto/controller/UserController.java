@@ -2,7 +2,7 @@ package com.fatma.proyecto.controller;
 
 import java.io.IOException;
 import java.net.URL;
-import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -17,7 +17,6 @@ import com.fatma.proyecto.config.StageManager;
 import com.fatma.proyecto.modelo.Cirujano;
 import com.fatma.proyecto.modelo.Empleado;
 import com.fatma.proyecto.modelo.Enfermeria;
-import com.fatma.proyecto.modelo.Perfil;
 import com.fatma.proyecto.modelo.Secretariado;
 import com.fatma.proyecto.services.EmpleadoService;
 import com.fatma.proyecto.view.FxmlView;
@@ -34,17 +33,14 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.RadioButton;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -142,7 +138,7 @@ public class UserController implements Initializable {
 				&& emptyValidation("Role", getRole() == null) 
 				&& emptyValidation("NIF/NIE", getNifnie().isEmpty())) {
 
-			if (userId.getText() == null || userId.getText() == "") {
+			if (userId.getText() == null || userId.getText().isEmpty() ) {
 				if (validate("Email", getEmail(), "[a-zA-Z0-9][a-zA-Z0-9._]*@[a-zA-Z0-9]+([.][a-zA-Z]+)+")
 						&& emptyValidation("Password", getPassword().isEmpty())) {
 
@@ -164,19 +160,27 @@ public class UserController implements Initializable {
 					Empleado newUser = userService.save(user);
 
 					saveAlert(newUser);
+					
+					clearFields();   
+	                loadUserDetails();
 				}
 
 			} else {
 				Empleado user = userService.find(Long.parseLong(userId.getText()));
 				user.setNombre(getFirstName());
 				user.setApellidos(getLastName());
+				user.setNifnie(getNifnie());
+			    user.setEmail(getEmail());
+			    user.setUsername(getEmail());     
+			    user.setPassword(getPassword());
 				
 				Empleado updatedUser = userService.update(user);
 				updateAlert(updatedUser);
+				
+				clearFields();
+				loadUserDetails();
 			}
 
-			clearFields();
-			loadUserDetails();
 		}
 
 	}
@@ -184,15 +188,25 @@ public class UserController implements Initializable {
 	@FXML
 	private void deleteUsers(ActionEvent event) {
 		List<Empleado> users = userTable.getSelectionModel().getSelectedItems();
-
+        
+		 if (users.isEmpty()) {
+		        Alert warn = new Alert(AlertType.WARNING);
+		        warn.setTitle("Aviso");
+		        warn.setHeaderText(null);
+		        warn.setContentText("Selecciona primero un empleado de la tabla.");
+		        warn.showAndWait();
+		        return;
+		    }
+ 
 		Alert alert = new Alert(AlertType.CONFIRMATION);
-		alert.setTitle("Confirmation Dialog");
+		alert.setTitle("Confirmar borrado");
 		alert.setHeaderText(null);
-		alert.setContentText("Are you sure you want to delete selected?");
+		alert.setContentText("¿Seguro que quieres eliminar el empleado seleccionado?");
 		Optional<ButtonType> action = alert.showAndWait();
 
-		if (action.get() == ButtonType.OK)
-			userService.deleteInBatch(users);
+		if (action.isPresent() && action.get() == ButtonType.OK) {
+	        userService.deleteInBatch(new ArrayList<>(users));
+	    }
 
 		loadUserDetails();
 	}
@@ -261,6 +275,8 @@ public class UserController implements Initializable {
 
 		// Add all users into table
 		loadUserDetails();
+		
+		
 	}
 
 	/*
@@ -326,7 +342,9 @@ public class UserController implements Initializable {
 					firstName.setText(user.getNombre());
 					lastName.setText(user.getApellidos());
 					nifnie.setText(user.getNifnie());
-					
+					email.setText(user.getEmail());
+				    password.setText(user.getPassword());
+				    cbRole.getSelectionModel().select(user.getRol());
 				}
 			};
 			return cell;

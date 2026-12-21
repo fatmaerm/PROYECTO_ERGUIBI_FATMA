@@ -8,26 +8,25 @@ import jakarta.persistence.Entity;
 public class Secretariado extends Empleado {
 	
 	// atributos
-	private int numanios; 
+	private Integer numanios; 
 
     // constructor
 	public Secretariado() {}
 	
 	
-	public Secretariado(Long id, String nombre, String apellidos, String telefono, String email, String nifNie,
+	public Secretariado(Integer numanios ,Long id, String nombre, String apellidos, String telefono, String email, String nifnie,
 			String direccion) {
-		super(id, nombre, apellidos, telefono, email, nifNie, direccion);
+		super(id, nombre, apellidos, telefono, email, nifnie, direccion);
+		
+		this.numanios = numanios;
 	}
-	
-
 
     // getters y setters
 
-    
-	public int getNumAnios() {
+	public Integer getNumAnios() {
 		return numanios;
 	}
-	public void setNumAnios(int numAnios) {
+	public void setNumAnios(Integer numAnios) {
 		this.numanios = numAnios;
 	}
 

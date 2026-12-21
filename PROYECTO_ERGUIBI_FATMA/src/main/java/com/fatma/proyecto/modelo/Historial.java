@@ -1,17 +1,8 @@
 package com.fatma.proyecto.modelo;
 
-import java.util.HashSet;
-import java.util.Set;
-
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
+
 
 @Embeddable
 public class Historial {
@@ -21,8 +12,7 @@ public class Historial {
 	private Long nhistorial;
 	@Column(name = "descripcion_historial", columnDefinition = "TEXT")
 	private String descripcion;
-
-	private Set<Alergia> alergias = new HashSet<>();
+	
 
 	// constructor
 	public Historial() {
@@ -51,13 +41,6 @@ public class Historial {
 		this.descripcion = descripcion;
 	}
 
-	public Set<Alergia> getAlergias() {
-		return alergias;
-	}
-
-	public void setAlergias(Set<Alergia> alergias) {
-		this.alergias = alergias;
-	}
 
 	// Método
 	@Override
